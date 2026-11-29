@@ -30,14 +30,14 @@ function About() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-2"
           >
-            <p className="text-[#CBD5E1] text-lg leading-8 mb-6">
+            <p className="text-[#CBD5E1] text-lg leading-8 mb-6 text-justify">
               I'm currently pursuing my Bachelor of Computer Applications (BCA)
               and developing my skills as a software developer. I enjoy building
               practical software solutions, solving problems through code, and
               turning ideas into useful applications.
             </p>
 
-            <p className="text-[#94A3B8] text-lg leading-8 mb-6">
+            <p className="text-[#94A3B8] text-lg leading-8 mb-6 text-justify">
               My current experience includes working with Java, JavaScript,
               React, Laravel, PHP, MySQL, HTML, and CSS. I enjoy exploring
               different areas of software development and improving my
@@ -45,7 +45,7 @@ function About() {
               projects.
             </p>
 
-            <p className="text-[#94A3B8] text-lg leading-8">
+            <p className="text-[#94A3B8] text-lg leading-8 text-justify">
               Currently, I'm expanding my knowledge of Advanced Java and Python
               while continuing to learn new technologies and strengthen my
               foundation in software development.

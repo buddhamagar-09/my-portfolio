@@ -54,7 +54,7 @@ function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.5 }}
-              className="text-[#94A3B8] text-lg leading-8 max-w-xl mt-6"
+              className="text-[#94A3B8] text-lg leading-8 max-w-xl mt-6 text-justify"
             >
               I am passionate about developing practical software solutions and
               solving problems through code. I enjoy working with technologies
