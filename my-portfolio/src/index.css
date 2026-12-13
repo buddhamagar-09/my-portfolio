@@ -1,55 +1,152 @@
 @import "tailwindcss";
 
+/* Theme: White Emerald */
+@theme {
+  --color-ink: #f4faf7;
+  --color-surface: #ffffff;
+  --color-line: #dbe9e1;
+  --color-line-strong: #c2d8cc;
+  --color-accent: #047857;
+  --color-accent-hover: #065f46;
+  --color-accent-soft: #064e3b;
+  --color-on-accent: #ffffff;
+  --color-body: #10221b;
+  --color-secondary: #3f554b;
+  --color-muted: #5c7268;
+  --color-subtle: #4d6359;
+  --color-emphasis: #1b3229;
+  --color-chip: #d1fae5;
+  --color-success: #047857;
+  --color-danger: #be123c;
+}
+
 :root {
-  --navy: #0a1120;
-  --navy-card: #111c2e;
-  --cyan: #22d3ee;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--navy);
-  color: #f1f5f9;
+  background-color: var(--color-ink);
+  color: var(--color-body);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle ambient glow behind the whole page */
+/* Keep section headings clear of the fixed navbar */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 #root {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 15% 8%, rgba(34, 211, 238, 0.07), transparent 32rem),
-    radial-gradient(circle at 85% 55%, rgba(59, 130, 246, 0.06), transparent 34rem),
-    var(--navy);
+  background-color: var(--color-ink);
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.3);
-  color: #ffffff;
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  color: var(--color-body);
 }
 
-/* Cyan gradient headline */
+/* Accent gradient headline */
 .gradient-text {
-  background-image: linear-gradient(100deg, #22d3ee 0%, #67e8f9 50%, #818cf8 100%);
+  background-image: linear-gradient(
+    100deg,
+    var(--color-accent) 0%,
+    var(--color-accent-hover) 50%,
+    var(--color-accent-soft) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Dark scrollbar to match the theme */
+/* Auto-sliding skill marquee */
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-slide-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-viewport {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+}
+
+.marquee-track {
+  animation: marquee-slide 38s linear infinite;
+}
+
+.marquee-track-reverse {
+  animation: marquee-slide-reverse 38s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:hover .marquee-track-reverse,
+.marquee-viewport:focus-within .marquee-track,
+.marquee-viewport:focus-within .marquee-track-reverse,
+.marquee-paused .marquee-track,
+.marquee-paused .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-reverse {
+    animation: none;
+  }
+
+  .marquee-control {
+    display: none;
+  }
+}
+
+/* Scrollbar to match the theme */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--navy);
+  background: var(--color-ink);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #22304a;
+  background: var(--color-line-strong);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #33445f;
+  background: var(--color-accent);
 }

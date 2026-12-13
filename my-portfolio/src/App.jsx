@@ -8,21 +8,29 @@ import Contact from "./Components/Contact";
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#0A1120]">
+    <div className="min-h-screen bg-ink">
+      <a
+        href="#home"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:font-semibold focus:text-on-accent"
+      >
+        Skip to content
+      </a>
+
       <Navbar />
 
-      <Hero />
+      <main>
+        <Hero />
 
-      <About />
+        <About />
 
-      <Skills />
-      
-      <Education />
+        <Skills />
 
-      <Projects />
+        <Education />
 
-      <Contact />
-      
+        <Projects />
+
+        <Contact />
+      </main>
     </div>
   );
 }
